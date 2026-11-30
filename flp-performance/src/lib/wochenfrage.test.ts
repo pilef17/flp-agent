@@ -117,4 +117,15 @@ describe("Wochenfrage", () => {
     expect(pause).toContain("Donnerstag, 07.01.2027");
     expect(pause).toContain("FLP Performance");
   });
+
+  it("lässt sich für Tests auf ein festes Datum stellen", () => {
+    const before = process.env.WOCHENFRAGE_TODAY;
+    process.env.WOCHENFRAGE_TODAY = "2027-01-08";
+    const s = currentState();
+    expect(s.status === "active" && s.weekNumber).toBe(6);
+    process.env.WOCHENFRAGE_TODAY = "kein-datum";
+    expect(currentState(new Date("2026-11-20T12:00:00Z")).status).toBe("active");
+    if (before === undefined) delete process.env.WOCHENFRAGE_TODAY;
+    else process.env.WOCHENFRAGE_TODAY = before;
+  });
 });

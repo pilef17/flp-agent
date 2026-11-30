@@ -1,7 +1,7 @@
 // Wochenfrage: eine kurze Selbsteinschätzung pro Woche, die Familien per WhatsApp erhalten.
 // Zyklus von 12 Wochen, aufgebaut auf dem FLP-Beurteilungsbogen. Die Frage wechselt jeden
 // Donnerstag (Schweizer Zeit). In Woche 13 folgt die neue Beurteilung. Reine Logik, ohne Datenbank.
-import { addDays, shortDate, todayInSwitzerland } from "@/lib/dates";
+import { addDays, isIsoDate, shortDate, todayInSwitzerland } from "@/lib/dates";
 
 export type ThemeKey = "mentalitaet" | "koerper" | "individuell" | "kollektiv";
 
@@ -218,7 +218,9 @@ export function stateForDate(date: string): WeekState {
 }
 
 export function currentState(now = new Date()): WeekState {
-  return stateForDate(todayInSwitzerland(now));
+  // Nur für Tests: feste Woche über WOCHENFRAGE_TODAY (YYYY-MM-DD), damit die E2E-Tests nicht vom Kalender abhängen
+  const fixed = process.env.WOCHENFRAGE_TODAY;
+  return stateForDate(isIsoDate(fixed) ? fixed : todayInSwitzerland(now));
 }
 
 /** Planwoche zu einem gespeicherten Wochenstart (null = ausserhalb des Plans). */
