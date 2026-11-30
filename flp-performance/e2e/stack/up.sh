@@ -107,6 +107,8 @@ NEXT_PUBLIC_SITE_URL=$APP_URL
 WOCHENFRAGE_HOST=127.0.0.1:3100
 # Fiktive Trainer-Nummer für den Knopf «Antwort an Trainer senden»
 WOCHENFRAGE_WHATSAPP=+41790000000
+# Feste Woche für die Wochenfrage-Tests (Woche 1), unabhängig vom heutigen Datum
+WOCHENFRAGE_TODAY=2026-11-20
 STRIPE_SECRET_KEY=sk_test_e2e
 STRIPE_WEBHOOK_SECRET=whsec_e2e_local_secret
 STRIPE_API_BASE=http://localhost:12111
